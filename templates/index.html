@@ -1,0 +1,786 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token }}" />
+  <title>Cape Kumari Marine – Premier Indian Seafood Exports (B2B)</title>
+  <meta name="description" content="Direct-from-shore fresh chilled and IQF frozen seafood wholesale supplier from Kanyakumari and coastal Tamil Nadu to all of India. Fresh &amp; Frozen only (no live fish)." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+</head>
+<body class="gate-locked">
+  {{ initial_user|json_script:"initial-user-data" }}
+
+  <!-- ======================================================================
+       1. MANDATORY ACCESS GATE / FRONT-END LOGIN SCREEN
+       ====================================================================== -->
+  <div id="accessGate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="gateHeading">
+    <div class="gate-backdrop" aria-hidden="true"></div>
+    <div class="gate-grade-overlay" aria-hidden="true"></div>
+
+    <div class="gate-card">
+      <div class="gate-card-accent"></div>
+      <div class="gate-card-inner">
+        <div class="gate-top-row">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14 4L16.5 11.5L14 10L11.5 11.5L14 4Z" fill="#19C6B2"/>
+                <path d="M4 16.5C7 13.8 10.2 13.8 14 16.5C17.8 19.2 21 19.2 24 16.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M5.5 21.2C8.3 18.8 11 18.8 14 21.2C17 23.6 19.7 23.6 22.5 21.2" stroke="#19C6B2" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="14" cy="11" r="1.4" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-name">Cape Kumari Marine</span>
+              <span class="brand-sub">B2B Seafood Exports</span>
+            </div>
+          </div>
+          <span class="gate-badge">
+            <span class="gate-badge-dot"></span>
+            Verified Trade Portal
+          </span>
+        </div>
+
+        <h1 id="gateHeading" class="gate-heading">Welcome to Cape Kumari Marine – Premier Indian Seafood Exports</h1>
+        <p class="gate-subheading">Direct from Kanyakumari &amp; Coastal Tamil Nadu to All Over India.</p>
+
+        <!-- Note: Strictly 3 required fields (Full Name, Company Name, Company Email Address). NO phone field. -->
+        <form id="gateForm" class="gate-form" novalidate>
+          <div class="form-group" id="gateNameGroup">
+            <label for="gateName" class="form-label">Full Name <span class="required-star">*</span></label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <input type="text" id="gateName" name="fullName" class="form-control" placeholder="e.g., Arjun Nair" autocomplete="name" required />
+            </div>
+            <span class="form-error" id="gateNameError">Please enter your full name.</span>
+          </div>
+
+          <div class="form-group" id="gateCompanyGroup">
+            <label for="gateCompany" class="form-label">Company Name <span class="required-star">*</span></label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+              <input type="text" id="gateCompany" name="companyName" class="form-control" placeholder="e.g., Horizon Hospitality Pvt. Ltd." autocomplete="organization" required />
+            </div>
+            <span class="form-error" id="gateCompanyError">Please enter your company or business name.</span>
+          </div>
+
+          <div class="form-group" id="gateEmailGroup">
+            <label for="gateEmail" class="form-label">Company Email Address <span class="required-star">*</span></label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <input type="email" id="gateEmail" name="companyEmail" class="form-control" placeholder="e.g., procurement@company.in" autocomplete="email" required />
+            </div>
+            <span class="form-error" id="gateEmailError">Please enter a valid company email address.</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg gate-submit">
+            <span>Enter Website / Access Catalog</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </form>
+
+        <div class="gate-footer-note">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Session saved securely via Django &amp; MySQL
+          </span>
+          <span>Fresh &amp; Frozen Wholesale Only</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MAIN WEBSITE SHELL (REVEALED AFTER ACCESS GATE)
+       ====================================================================== -->
+  <div id="siteShell" class="site-shell" aria-hidden="true">
+
+    <!-- Welcome Toast -->
+    <div id="welcomeToast" class="welcome-toast" role="status" aria-live="polite">
+      <div class="toast-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <div class="toast-body">
+        <strong id="toastTitle">Welcome aboard!</strong>
+        <span id="toastSubtitle">Full B2B wholesale catalog unlocked.</span>
+      </div>
+      <button type="button" id="toastClose" class="toast-close" aria-label="Dismiss welcome message">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- STICKY NAVIGATION BAR -->
+    <header id="navbar" class="navbar">
+      <div class="container nav-container">
+        <a href="#home" class="brand" aria-label="Cape Kumari Marine Home">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 4L16.5 11.5L14 10L11.5 11.5L14 4Z" fill="#19C6B2"/>
+              <path d="M4 16.5C7 13.8 10.2 13.8 14 16.5C17.8 19.2 21 19.2 24 16.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M5.5 21.2C8.3 18.8 11 18.8 14 21.2C17 23.6 19.7 23.6 22.5 21.2" stroke="#19C6B2" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="14" cy="11" r="1.4" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Cape Kumari Marine</span>
+            <span class="brand-sub">Kanyakumari • TN</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#about" class="nav-link">About Us</a>
+          <a href="#products" class="nav-link">Our Products</a>
+          <a href="#quality" class="nav-link">Sourcing &amp; Quality</a>
+          <a href="#contact" class="nav-link">Contact Us</a>
+        </nav>
+
+        <div class="nav-session">
+          <div class="user-badge" title="Logged in business account">
+            <div class="user-avatar" id="navAvatar">CK</div>
+            <span class="user-company" id="navCompany">Company Name</span>
+          </div>
+          <button type="button" class="logout-btn" id="logoutBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span>Logout</span>
+          </button>
+        </div>
+
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <div class="mobile-drawer-links">
+        <a href="#home" class="mobile-nav-link">Home</a>
+        <a href="#about" class="mobile-nav-link">About Us</a>
+        <a href="#products" class="mobile-nav-link">Our Products</a>
+        <a href="#quality" class="mobile-nav-link">Sourcing &amp; Quality</a>
+        <a href="#contact" class="mobile-nav-link">Contact Us</a>
+      </div>
+      <div class="mobile-session-row">
+        <div class="user-badge">
+          <div class="user-avatar" id="mobileAvatar">CK</div>
+          <span class="user-company" id="mobileCompany">Company Name</span>
+        </div>
+        <button type="button" class="logout-btn" id="mobileLogoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </div>
+
+    <main>
+      <!-- ==================================================================
+           HERO SECTION
+           ================================================================== -->
+      <section id="home" class="hero">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-overlay" aria-hidden="true"></div>
+
+        <div class="container hero-content">
+          <div class="hero-greeting-pill" id="heroGreetingPill">
+            <span class="hero-greeting-dot"></span>
+            <span id="heroGreetingText">Welcome, Partner</span>
+          </div>
+
+          <h1 class="hero-title">
+            Direct-from-Shore <span class="text-teal-grad">Fresh &amp; Frozen</span> Seafood Across India.
+          </h1>
+          <p class="hero-subtitle">
+            Sourced directly from Kanyakumari and Tamil Nadu's finest coastal hubs. Unbeatable wholesale prices with uncompromised quality.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#products" class="btn btn-primary btn-lg">
+              <span>Explore Seafood Catalog</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-ghost-light btn-lg">
+              <span>Request a Quote</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </a>
+          </div>
+
+          <div class="hero-tags">
+            <span class="hero-tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Fresh Chilled &amp; IQF Frozen Only
+            </span>
+            <span class="hero-tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              No Live Fish Shipments
+            </span>
+            <span class="hero-tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Hotels, Retailers, Cloud Kitchens &amp; Wholesalers
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="container metrics-grid">
+            <div class="metric-item">
+              <div class="metric-value tabular">7<span class="accent">+</span></div>
+              <div class="metric-label">Tamil Nadu Coastal Harbors</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-value tabular">24<span class="accent">h</span></div>
+              <div class="metric-label">Harbor-to-Cold Dispatch</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-value tabular">0–2°C <span class="accent">/</span> -18°C</div>
+              <div class="metric-label">Dual-Mode Cold Chain</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-value tabular">28<span class="accent">+</span></div>
+              <div class="metric-label">Indian States &amp; UTs Served</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           ABOUT US & SOURCING ADVANTAGE
+           ================================================================== -->
+      <section id="about" class="section section-mist">
+        <div class="container">
+          <div class="about-top">
+            <div class="about-copy">
+              <span class="eyebrow">About Us &amp; Sourcing Advantage</span>
+              <h2 class="section-title">Born at the Tri-Sea Confluence. Built for India’s B2B Cold Chain.</h2>
+              <p>
+                Headquartered in Kanyakumari — where the Arabian Sea, Indian Ocean, and Bay of Bengal converge — <strong>Cape Kumari Marine</strong> eliminates layers of middlemen by procuring daily marine landings directly from fishing harbors across Kanyakumari and coastal Tamil Nadu.
+              </p>
+              <p>
+                Whether you supply luxury hotel kitchens in Mumbai, retail supermarkets in Bengaluru, seafood distributors in Delhi NCR, or cloud kitchens in Hyderabad, our export-grade processing and pan-India cold-chain logistics guarantee consistent grading, transparent wholesale pricing, and uncompromised freshness on every consignment.
+              </p>
+              <div class="harbor-pills" aria-label="Primary Coastal Procurement Harbors">
+                <span class="harbor-pill">Chinnamuttom</span>
+                <span class="harbor-pill">Colachel</span>
+                <span class="harbor-pill">Thengapattinam</span>
+                <span class="harbor-pill">Thoothukudi (Tuticorin)</span>
+                <span class="harbor-pill">Rameswaram</span>
+                <span class="harbor-pill">Nagapattinam</span>
+                <span class="harbor-pill">Kasimedu (Chennai)</span>
+              </div>
+            </div>
+
+            <div class="network-panel" aria-label="Pan-India Direct Sourcing Corridor">
+              <div class="network-panel-head">
+                <h3>Harbor-to-Hub Supply Corridor</h3>
+                <span class="network-live-tag">Direct Model</span>
+              </div>
+              <div class="network-flow">
+                <div class="network-tier">
+                  <div class="network-tier-label">01 • Direct Coastal Landings</div>
+                  <div class="network-tier-items">
+                    <span class="network-chip">Kanyakumari Harbors</span>
+                    <span class="network-chip">Gulf of Mannar</span>
+                    <span class="network-chip">Coromandel Coast</span>
+                  </div>
+                </div>
+
+                <div class="network-connector">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                  <span>Zero-broker dockside grading &amp; icing</span>
+                </div>
+
+                <div class="network-tier">
+                  <div class="network-tier-label">02 • Cold-Chain Processing Hub</div>
+                  <div class="network-tier-items">
+                    <span class="network-chip">Fresh Chilled (0–2°C)</span>
+                    <span class="network-chip">IQF Blast Frozen (-18°C)</span>
+                    <span class="network-chip">HACCP Packed</span>
+                  </div>
+                </div>
+
+                <div class="network-connector">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                  <span>Reefer trucks &amp; air-cargo express</span>
+                </div>
+
+                <div class="network-tier">
+                  <div class="network-tier-label">03 • Pan-India Delivery Metros</div>
+                  <div class="network-tier-items">
+                    <span class="network-chip">Mumbai</span>
+                    <span class="network-chip">Delhi NCR</span>
+                    <span class="network-chip">Bengaluru</span>
+                    <span class="network-chip">Hyderabad</span>
+                    <span class="network-chip">Chennai</span>
+                    <span class="network-chip">Kolkata</span>
+                    <span class="network-chip">Pune</span>
+                    <span class="network-chip">Kochi</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="values-grid">
+            <article class="value-card">
+              <div class="value-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>
+              </div>
+              <h3>Direct Harbor Sourcing</h3>
+              <p>Procured directly from landing centers in Kanyakumari and coastal Tamil Nadu within hours of vessel arrival for traceable, peak-grade catch.</p>
+            </article>
+
+            <article class="value-card">
+              <div class="value-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <h3>Lowest Wholesale Pricing</h3>
+              <p>Removing intermediary auction markups lets us deliver highly competitive bulk rates across fresh chilled and IQF frozen seafood lines.</p>
+            </article>
+
+            <article class="value-card">
+              <div class="value-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              </div>
+              <h3>Pan-India Delivery</h3>
+              <p>Reliable insulated air cargo and temperature-controlled reefer networks reaching major metros and tier-2 trade hubs nationwide.</p>
+            </article>
+
+            <article class="value-card">
+              <div class="value-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              </div>
+              <h3>Export-Grade Freshness</h3>
+              <p>Strict international grading standards, chemical-free handling, and unbroken cold-chain packing preserve natural firm texture and coastal taste.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           PRODUCT CATALOG (FRESH & FROZEN ONLY)
+           ================================================================== -->
+      <section id="products" class="section">
+        <div class="container">
+          <div class="section-header centered">
+            <span class="eyebrow">Wholesale Product Catalog</span>
+            <h2 class="section-title">Fresh Chilled &amp; IQF Frozen Seafood</h2>
+            <p class="section-subtitle">
+              Prime Indian marine catch graded, cleaned, and packed to B2B hospitality and wholesale specifications across consistent weight counts.
+            </p>
+          </div>
+
+          <!-- Mandatory Fresh & Frozen Only Notice -->
+          <div class="policy-banner" role="note">
+            <div class="policy-banner-main">
+              <div class="policy-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg>
+              </div>
+              <div>
+                <strong>Important Supply Notice: Fresh &amp; Frozen Seafood Only (No Live Fish)</strong>
+                <span>All orders are hygienically processed and dispatched either Fresh Chilled (0–2°C on flake ice) or IQF Frozen (-18°C). We do not deal in live fish shipments.</span>
+              </div>
+            </div>
+            <span class="policy-chip">Zero Live Fish Policy</span>
+          </div>
+
+          <!-- Category Filter Toggle & Search -->
+          <div class="catalog-toolbar">
+            <div class="filter-tabs" role="tablist" aria-label="Filter seafood by format">
+              <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">
+                <span>All</span>
+                <span class="filter-count tabular" id="countAll">8</span>
+              </button>
+              <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="fresh">
+                <span>Fresh Chilled</span>
+                <span class="filter-count tabular" id="countFresh">0</span>
+              </button>
+              <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="frozen">
+                <span>Frozen</span>
+                <span class="filter-count tabular" id="countFrozen">0</span>
+              </button>
+            </div>
+
+            <div class="catalog-search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="catalogSearch" class="catalog-search" placeholder="Search species (e.g., Vanjaram, Tuna)..." aria-label="Search seafood species" />
+            </div>
+          </div>
+
+          <!-- Product Cards injected dynamically by app.js -->
+          <div id="productsGrid" class="products-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           QUALITY & COLD-CHAIN ASSURANCE
+           ================================================================== -->
+      <section id="quality" class="section section-navy">
+        <div class="quality-glow" aria-hidden="true"></div>
+        <div class="container">
+          <div class="quality-grid">
+            <div>
+              <span class="eyebrow eyebrow-light">Sourcing &amp; Quality Assurance</span>
+              <h2 class="section-title">Unbroken Cold-Chain Integrity From Harbor to Your Loading Bay</h2>
+              <p class="section-subtitle">
+                Every consignment undergoes rigorous freshness grading, hygienic chilled processing, and temperature-monitored packing so natural coastal flavor and firm flesh reach your kitchen intact—zero preservatives, zero shortcuts.
+              </p>
+
+              <div class="coldchain-steps">
+                <div class="chain-step">
+                  <div class="step-num tabular">01</div>
+                  <div>
+                    <h4>Dockside Catch Inspection</h4>
+                    <p>Trained marine graders verify bright eyes, firm elasticity, gill color, and core landing temperature before approving each lot.</p>
+                  </div>
+                </div>
+                <div class="chain-step">
+                  <div class="step-num tabular">02</div>
+                  <div>
+                    <h4>Hygienic Stainless-Steel Processing</h4>
+                    <p>Processed in temperature-controlled food-grade rooms with potable chilled RO water—whole, gutted, steaks, loins, or cleaned tubes.</p>
+                  </div>
+                </div>
+                <div class="chain-step">
+                  <div class="step-num tabular">03</div>
+                  <div>
+                    <h4>Insulated Chill-Pack &amp; IQF Blast Freezing</h4>
+                    <p>Fresh lots are layered in food-grade EPS thermocol boxes with optimal flake ice; frozen lines are individually quick-frozen to lock in moisture.</p>
+                  </div>
+                </div>
+                <div class="chain-step">
+                  <div class="step-num tabular">04</div>
+                  <div>
+                    <h4>Express Air &amp; Reefer Dispatch</h4>
+                    <p>Coordinated same-day departures from Trivandrum, Madurai, and Chennai airports plus scheduled pan-India refrigerated road cargo.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="compliance-strip">
+                <span class="compliance-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  FSSAI Compliant Facility
+                </span>
+                <span class="compliance-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  HACCP-Aligned SOPs
+                </span>
+                <span class="compliance-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  Batch Traceability Logs
+                </span>
+                <span class="compliance-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+                  Chemical-Free Handling
+                </span>
+              </div>
+            </div>
+
+            <div class="quality-visual">
+              <div class="quality-collage" aria-label="Export-grade fresh chilled and IQF frozen seafood lots on crushed ice">
+                <div class="collage-tile">
+                  <img src="{% static 'assets/prod-prawns.jpg' %}" alt="Export-grade tiger and white prawns chilled on crushed ice" loading="lazy" />
+                  <span>Prawns • Lot Graded</span>
+                </div>
+                <div class="collage-tile">
+                  <img src="{% static 'assets/prod-snapper.jpg' %}" alt="Fresh red snapper packed on crushed ice" loading="lazy" />
+                  <span>Snapper • Chilled</span>
+                </div>
+                <div class="collage-tile">
+                  <img src="{% static 'assets/prod-squid.jpg' %}" alt="Cleaned Indian squid tubes and rings on ice" loading="lazy" />
+                  <span>Squid • IQF Clean</span>
+                </div>
+                <div class="collage-tile">
+                  <img src="{% static 'assets/prod-mackerel.jpg' %}" alt="Fresh silvery Indian mackerel on crushed ice" loading="lazy" />
+                  <span>Mackerel • Fresh</span>
+                </div>
+                <div class="collage-center-seal">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <strong>Export-Grade Packing</strong>
+                </div>
+              </div>
+              <div class="telemetry-cards">
+                <div class="telemetry-card">
+                  <div class="telemetry-temp tabular">0°C – 2°C</div>
+                  <div class="telemetry-label">Fresh Chilled Transit</div>
+                  <div class="telemetry-sub">Flake-ice EPS insulated crates via express air cargo</div>
+                </div>
+                <div class="telemetry-card">
+                  <div class="telemetry-temp tabular">-18°C</div>
+                  <div class="telemetry-label">IQF Frozen Storage</div>
+                  <div class="telemetry-sub">Vacuum / master-carton export-grade reefer dispatch</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           CONTACT & BULK INQUIRY SECTION
+           ================================================================== -->
+      <section id="contact" class="section section-mist">
+        <div class="container">
+          <div class="section-header centered">
+            <span class="eyebrow">Contact &amp; Bulk Inquiry</span>
+            <h2 class="section-title">Request a Custom Wholesale Quote</h2>
+            <p class="section-subtitle">
+              Share your required species, tonnage, and destination city. Our trade desk in Kanyakumari responds with live daily harbor rates and dispatch schedules.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <!-- Left Contact Details Card -->
+            <aside class="contact-info-card">
+              <h3>Cape Kumari Trade Desk</h3>
+              <p class="contact-info-intro">
+                Dedicated B2B account managers for hotel chains, supermarket buyers, institutional caterers, and regional seafood wholesalers across India.
+              </p>
+
+              <div class="contact-detail-list">
+                <div class="contact-detail">
+                  <div class="contact-detail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </div>
+                  <div>
+                    <strong>Registered Office &amp; Packhouse</strong>
+                    <p>No. 42, Coastal Harbor Road, Chinnamuttom,<br />Kanyakumari – 629 702, Tamil Nadu, India</p>
+                  </div>
+                </div>
+
+                <div class="contact-detail">
+                  <div class="contact-detail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  </div>
+                  <div>
+                    <strong>Official Trade Email</strong>
+                    <a href="mailto:trade@capekumarimarine.in">trade@capekumarimarine.in</a>
+                  </div>
+                </div>
+
+                <div class="contact-detail">
+                  <div class="contact-detail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  </div>
+                  <div>
+                    <strong>Wholesale Hotline</strong>
+                    <p class="tabular">+91 4652 000 180 / +91 98400 00180</p>
+                  </div>
+                </div>
+
+                <div class="contact-detail">
+                  <div class="contact-detail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  </div>
+                  <div>
+                    <strong>Business &amp; Dispatch Hours</strong>
+                    <p>Mon – Sat: 5:30 AM – 8:00 PM IST<br />Early-morning landing desk open for air cargo</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-hub-note">
+                <strong>Sample Dispatch Ports &amp; Airports:</strong> Trivandrum (TRV), Madurai (IXM), Thoothukudi (TCR), and Chennai (MAA). Placeholder corporate details shown for demo purposes.
+              </div>
+            </aside>
+
+            <!-- Right Bulk Inquiry Form Card -->
+            <div class="inquiry-card" id="inquiryCard">
+              <div id="inquiryFormContainer">
+                <div class="inquiry-head">
+                  <div>
+                    <h3>Bulk Quote Inquiry Form</h3>
+                  </div>
+                  <span class="prefill-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Auto-filled from your session
+                  </span>
+                </div>
+
+                <form id="inquiryForm" class="inquiry-form" novalidate>
+                  <div class="form-grid-2">
+                    <div class="form-group" id="inqNameGroup">
+                      <label for="inqName" class="form-label">Full Name <span class="required-star">*</span></label>
+                      <input type="text" id="inqName" name="inqName" class="form-control" required />
+                      <span class="form-error">Please enter your name.</span>
+                    </div>
+                    <div class="form-group" id="inqCompanyGroup">
+                      <label for="inqCompany" class="form-label">Company Name <span class="required-star">*</span></label>
+                      <input type="text" id="inqCompany" name="inqCompany" class="form-control" required />
+                      <span class="form-error">Please enter your company name.</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group" id="inqEmailGroup">
+                    <label for="inqEmail" class="form-label">Company Email Address <span class="required-star">*</span></label>
+                    <input type="email" id="inqEmail" name="inqEmail" class="form-control" required />
+                    <span class="form-error">Please enter a valid email address.</span>
+                  </div>
+
+                  <div class="form-group" id="inqItemsGroup">
+                    <label class="form-label">Select Seafood Item(s) <span class="required-star">*</span></label>
+                    <div class="item-chip-grid" id="inquiryItemChips">
+                      <!-- Checkboxes populated dynamically from products array -->
+                    </div>
+                    <span class="form-error">Please select at least one seafood item.</span>
+                  </div>
+
+                  <div class="form-grid-3">
+                    <div class="form-group" id="inqFormatGroup">
+                      <label for="inqFormat" class="form-label">Preferred Format <span class="required-star">*</span></label>
+                      <select id="inqFormat" name="inqFormat" class="form-control" required>
+                        <option value="Fresh Chilled">Fresh Chilled (0–2°C)</option>
+                        <option value="IQF Frozen">IQF Frozen (-18°C)</option>
+                        <option value="Mixed (Fresh & Frozen)">Both / Mixed</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group" id="inqQtyGroup">
+                      <label for="inqQty" class="form-label">Quantity <span class="required-star">*</span></label>
+                      <input type="number" id="inqQty" name="inqQty" class="form-control tabular" min="1" step="any" placeholder="e.g., 500" required />
+                      <span class="form-error">Enter a valid quantity.</span>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="inqUnit" class="form-label">Unit</label>
+                      <select id="inqUnit" name="inqUnit" class="form-control">
+                        <option value="kg">kg</option>
+                        <option value="Metric Tons">Metric Tons</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-group" id="inqCityGroup">
+                    <label for="inqCity" class="form-label">Delivery City <span class="required-star">*</span></label>
+                    <input type="text" id="inqCity" name="inqCity" list="indianCities" class="form-control" placeholder="e.g., Mumbai, Bengaluru, Delhi NCR" required />
+                    <datalist id="indianCities">
+                      <option value="Mumbai"></option>
+                      <option value="Delhi NCR"></option>
+                      <option value="Bengaluru"></option>
+                      <option value="Hyderabad"></option>
+                      <option value="Chennai"></option>
+                      <option value="Kolkata"></option>
+                      <option value="Pune"></option>
+                      <option value="Ahmedabad"></option>
+                      <option value="Kochi"></option>
+                      <option value="Coimbatore"></option>
+                      <option value="Jaipur"></option>
+                      <option value="Visakhapatnam"></option>
+                    </datalist>
+                    <span class="form-error">Please enter the destination city.</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="inqNotes" class="form-label">Specifications / Packaging Notes (Optional)</label>
+                    <textarea id="inqNotes" name="inqNotes" class="form-control" placeholder="Preferred count size, fillet/steaks cut, recurring weekly schedule, or air/reefer preference..."></textarea>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary btn-lg btn-block">
+                    <span>Submit Bulk Quote Request</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  </button>
+                </form>
+              </div>
+
+              <!-- Confirmation Screen -->
+              <div id="quoteSuccess" class="quote-success" role="status" aria-live="polite">
+                <div class="success-icon-ring" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <h4>Bulk Inquiry Submitted Successfully</h4>
+                <span class="quote-ref tabular" id="quoteRefId">REF: CKM-2026-1042</span>
+                <p style="font-size: 0.93rem; color: var(--slate-600); max-width: 440px; margin: 0 auto;">
+                  Our Kanyakumari trade desk has logged your requirement and will send live wholesale pricing &amp; cold-chain freight timelines within 4 business hours.
+                </p>
+                <div class="quote-summary-box" id="quoteSummaryBox"></div>
+                <button type="button" id="newQuoteBtn" class="btn btn-outline-navy">Submit Another Quote Request</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================================================================
+         FOOTER
+         ================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-about">
+            <a href="#home" class="brand brand-light">
+              <div class="brand-mark brand-mark-light" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M14 4L16.5 11.5L14 10L11.5 11.5L14 4Z" fill="#19C6B2"/>
+                  <path d="M4 16.5C7 13.8 10.2 13.8 14 16.5C17.8 19.2 21 19.2 24 16.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M5.5 21.2C8.3 18.8 11 18.8 14 21.2C17 23.6 19.7 23.6 22.5 21.2" stroke="#19C6B2" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="14" cy="11" r="1.4" fill="#FFFFFF"/>
+                </svg>
+              </div>
+              <div class="brand-text">
+                <span class="brand-name">Cape Kumari Marine</span>
+                <span class="brand-sub">Premier Indian Seafood</span>
+              </div>
+            </a>
+            <p>
+              Direct-from-shore B2B supplier of export-grade fresh chilled and IQF frozen seafood, sourced daily from Kanyakumari and coastal Tamil Nadu fishing harbors for businesses across India.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About Us &amp; Sourcing</a></li>
+              <li><a href="#products">Seafood Catalog</a></li>
+              <li><a href="#quality">Cold-Chain &amp; Quality</a></li>
+              <li><a href="#contact">Request Bulk Quote</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Coastal Sourcing Hubs</h4>
+            <ul class="footer-links">
+              <li>Chinnamuttom, Kanyakumari</li>
+              <li>Colachel Fishing Harbor</li>
+              <li>Thengapattinam Harbor</li>
+              <li>Thoothukudi (Tuticorin)</li>
+              <li>Rameswaram &amp; Nagapattinam</li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Trade Desk</h4>
+            <ul class="footer-links">
+              <li>Kanyakumari – 629 702, TN</li>
+              <li><a href="mailto:trade@capekumarimarine.in">trade@capekumarimarine.in</a></li>
+              <li class="tabular">+91 4652 000 180</li>
+              <li>Mon – Sat: 5:30 AM – 8:00 PM IST</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-bottom-row">
+            <span>© 2026 Cape Kumari Marine Exports Pvt. Ltd. All rights reserved.</span>
+            <span>B2B Wholesale Portal • Fresh &amp; Frozen Only (No Live Fish)</span>
+          </div>
+          <p class="footer-disclaimer">
+            <strong>Pan-India Shipping Disclaimer:</strong> Wholesale shipments are fulfilled exclusively in Fresh Chilled (0°C to 2°C) and IQF Frozen (-18°C) formats — strictly no live fish consignments. Transit timelines, air-cargo availability, and minimum order quantities (MOQs) vary by species seasonality, daily landing volume, and destination city infrastructure. Final daily pricing and cold-chain freight terms are confirmed on formal proforma quotation.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
